@@ -20,10 +20,14 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
+          tools: composer:2.11.2
           php-version: ${{ matrix.php }}
           coverage: none
 
       - run: composer update --prefer-dist --no-interaction --no-progress
+        # Test compatibility even when older dependencies have advisories.
+        env:
+          COMPOSER_POLICY_ADVISORIES_BLOCK: '0'
 
       - run: vendor/bin/pest --ci
 
